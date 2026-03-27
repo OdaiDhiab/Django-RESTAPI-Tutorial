@@ -1,0 +1,38 @@
+notes for part 3 of django RESTAPI tutorial: Requests and Responses
+
+Request objects:
+REST framework provide a request object that extends the regular HttpRequest obj, the 
+first provides more flexible parsing, we have:
+request.POST #this one for form data only, only works for 'POST' method.
+request.data #this one for arbitrary data, works for 'PUT' 'POST' and 'PATCH' methods.
+
+Response objects:
+REST framework also introduces a Response object, which is a type of TemplateResponse
+that takes unrendered content and uses content negotiation to determine
+the correct content type to return to the client:
+return Response(data)
+
+Status codes:
+unlike the numeric HTTP status codes, REST provide excplicit identifiers for each
+status code, such as HTTP_400_BAD_REQUEST.
+They are more compatiblie than the regular ones.
+
+Wrapping API views:
+REST framework provides two wrappers you can use to write API views:
+The @api_view decorator for working with function based views.
+The APIView class for working with class-based views.
+the wrapper adds a bit of functionality such as making sure youll recieve Reqeusts instances
+in ur view.
+alos other behaviors like returning 405 Method Not Allowed, ParseError exceptions.
+
+Pulling it all together:
+well refactor our views with those new components, first of:
+import Response form rest_framework.response import Response
+and status from rest_framework import status
+
+were finished with our new Responses and Reqeusts, but while applying them we have now 
+responses that are not hardwired to a single content type, so lets add support for 
+format suffixes so our API can end up handling URLs like:
+http://example.com/api/items/4.json.
+
+to do so we start by adding a format keyword argument to both of our views.

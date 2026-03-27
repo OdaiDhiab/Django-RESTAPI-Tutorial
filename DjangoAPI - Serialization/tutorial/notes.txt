@@ -1,0 +1,42 @@
+notes for part 1 of django RESTAPI tutorial: serialization
+
+we first created a new project called tutorial and an application 
+called snippets.
+since we are learning APIs we need a rest framework that works with 
+django, and django has one called djangorestframework that 
+we installed using the command:
+pip install djangorestframework
+
+we added the djangorestframework into INSTALLED APPS in the 
+root settings, as well as our snippets app.
+just like how we learned in the Django docs, we need to alwasy
+mention our applications in the INSTALLED APPS array in the 
+main settings.py in the root folder.
+We also installed a package called pygments, which is a powerful,
+open-source syntax highlighting library written in Python.
+
+After that well create some models, well start by a simple one 
+called Snippet, its in snippets/models.py
+
+
+In Laravel, life was simple - API responses were created directly in controllers.
+In Django, Views act as controllers. But when building APIs, we need to convert 
+database models into JSON format. This conversion is called SERIALIZATION.
+What's serialization? It's encoding Python objects into JSON (or XML) so data
+can be sent over HTTP. The reverse (JSON → Python) is DESERIALIZATION.
+
+Django REST Framework gives us two approaches:
+
+-ModelSerializer (built-in) - The "smart" way. 3 lines of code automatically
+   handles most CRUD operations. Use this 90% of the time.
+
+-Manual Serializer - Write everything yourself. Only needed for complex
+   custom behavior like multi-model validation or non-standard formats.
+
+For now, I'll stick to ModelSerializer.
+
+after writing the ModelSerializer, its time to write the JSON responses
+itll be in views, since views act as controllers in Django.
+
+i tested the API in postman and it worked for get all snippets, and one 
+single snippet.

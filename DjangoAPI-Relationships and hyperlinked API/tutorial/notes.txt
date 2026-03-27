@@ -1,0 +1,68 @@
+notes for part 5 of django RESTAPI tutorial: Relationships & Hyperlinked APIs
+
+At the moment relationships within our API are represented by using primary keys.
+In this part of the tutorial we'll improve the cohesion and discoverability of our API,
+by instead using hyperlinking for relationships.
+
+Creating an Endpoint for the root of our API:
+we created a function for it in views.py 
+
+Creating an Endpoint for the highlighted snippets:
+we created a class view for it, also in views.py
+
+Hyperlinking our API:
+Dealing with relationships between entities is one of the more challenging
+aspects of Web API design. There are a number of different ways that we might
+choose to represent a relationship:
+Using primary keys.
+Using hyperlinking between entities.
+Using a unique identifying slug field on the related entity.
+Using the default string representation of the related entity.
+Nesting the related entity inside the parent representation.
+Some other custom representation.
+
+REST framework supports all of these styles, and can apply them across forward
+or reverse relationships, or apply them across custom managers such as generic foreign keys.
+
+In this case we'd like to use a hyperlinked style between entities.
+In order to do so, we'll modify our serializers to extend HyperlinkedModelSerializer
+instead of the existing ModelSerializer.
+
+The HyperlinkedModelSerializer has the following differences from ModelSerializer:
+It does not include the id field by default.
+It includes a url field, using HyperlinkedIdentityField.
+Relationships use HyperlinkedRelatedField, instead of PrimaryKeyRelatedField.
+itll be an easy job.
+
+we added a highlight field, this field is of the same type as the url field, 
+except that it points to the 'snippet-highlight' url pattern, instead of 
+the 'snippet-detail' url pattern.
+
+VERY IMPORTANT:
+When you are manually instantiating these serializers inside your
+views (e.g., in SnippetDetail or SnippetList),
+you must pass context={'request': request} so the serializer knows how to
+build absolute URLs. For example, instead of:
+serializer = SnippetSerializer(snippet)
+You must write:
+serializer = SnippetSerializer(snippet, context={"request": request})
+If your view is a subclass of GenericAPIView, you may use the get_serializer_context()
+as a convenience method.
+
+Making sure our URL patterns are named:
+If we're going to have a hyperlinked API, we need to make sure we name our URL patterns.
+Let's take a look at which URL patterns we need to name.
+
+The root of our API refers to 'user-list' and 'snippet-list'.
+Our snippet serializer includes a field that refers to 'snippet-highlight'.
+Our user serializer includes a field that refers to 'snippet-detail'.
+Our snippet and user serializers include 'url' fields that by default will refer
+to '{model_name}-detail', which in this case will be 'snippet-detail' and 'user-detail'.
+(already done this before)
+
+Adding pagination:
+simple, edit REST_FRAMEWORK in tutorial/settings.py:
+REST_FRAMEWORK = {
+    "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
+    "PAGE_SIZE": 10,
+}

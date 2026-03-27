@@ -1,0 +1,39 @@
+notes for part 4 of django RESTAPI tutorial: Authentication and Permissions
+
+IMPORTANT: i said i wont work with generics last part, i'm now humbled and ill stick to
+what the seniors who wrote this tutorial say, since they continued it using the generics.
+
+like the title says, we need to secure our application.
+
+well start by adding new fields to the model class of snippet.
+it was just some front end bs
+
+after that we added a new user for testing.
+
+then i modified the serializer.py, check it.
+
+We'll also add a couple of views to views.py.
+We'd like to just use read-only views for the user representations,
+so we'll use the ListAPIView and RetrieveAPIView generic class-based views, import 
+generics from rest_framework to use them.
+
+after that we need to pass the owner of the snippet with the request since they are not 
+sent, to do so we modify the snippet list function to do such behavior.
+then we add the owner filed into the SnippetSerializer.
+
+now each snippet is associated with users, we want to make sure now that only 
+authenticated users are to able to create, update and delete code snippets.
+
+REST framework includes a number of permission classes that we can use to
+restrict who can access a given view. In this case the one we're looking 
+for is IsAuthenticatedOrReadOnly, which will ensure that authenticated requests 
+get read-write access, and unauthenticated requests get read-only access.
+
+will start by importing permissions from rest_framework in views.py
+then adding the following property to both the SnippetList and SnippetDetails classes:
+permission_classes = [permissions.IsAuthenticatedOrReadOnly]
+with this now authentication is working, but the snippets arent visible to anyone.
+
+to make it visible well make a custome permission.
+I'll start by creating a new file called permissions.py
+now after adding our custome permission well use it in views.
